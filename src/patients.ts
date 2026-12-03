@@ -25,12 +25,13 @@ export async function getPatient(id: number) {
   return patient;
 }
 
-// Search Patients by Name
+// Search Patients by Name (case-insensitive)
 export async function searchPatients(nameFragment: string) {
   return prisma.patient.findMany({
     where: {
       name: {
         contains: nameFragment,
+        mode: "insensitive",
       },
     },
     orderBy: {
@@ -40,10 +41,7 @@ export async function searchPatients(nameFragment: string) {
 }
 
 // Update Patient Phone
-export async function updatePatientPhone(
-  id: number,
-  phone: string
-) {
+export async function updatePatientPhone(id: number, phone: string) {
   return prisma.patient.update({
     where: { id },
     data: { phone },
